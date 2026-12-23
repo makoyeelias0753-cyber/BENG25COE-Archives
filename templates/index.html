@@ -17,8 +17,8 @@
       --dit-accent: #eab308;
       --dit-accent-hover: #ca8a04;
       --wa-green: #25d366;
-      --wa-dark: #128c7e;
       --danger: #dc2626;
+      --success: #16a34a;
       --shadow: 0 10px 30px rgba(7, 30, 66, 0.08);
       --radius: 14px;
     }
@@ -86,22 +86,17 @@
     .nav-brand-text strong { display: block; font-size: 0.95rem; }
     .nav-brand-text span { display: block; font-size: 0.75rem; color: #cbd5e1; }
 
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      flex-wrap: wrap;
-    }
+    .nav-actions { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 0.4rem;
-      padding: 0.56rem 0.95rem;
+      padding: 0.54rem 0.92rem;
       border-radius: 10px;
       border: 1px solid transparent;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -122,26 +117,14 @@
     .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border); }
     .btn-outline:hover { background: var(--surface-2); }
 
-    /* WhatsApp Share Button */
     .btn-whatsapp {
       background: rgba(37, 211, 102, 0.14);
       color: #15803d;
       border-color: rgba(37, 211, 102, 0.38);
     }
-    body.dark .btn-whatsapp {
-      color: #4ade80;
-    }
-    .btn-whatsapp:hover {
-      background: #25d366;
-      color: #ffffff;
-      border-color: #25d366;
-    }
-    .btn-whatsapp svg {
-      width: 15px;
-      height: 15px;
-      fill: currentColor;
-      flex-shrink: 0;
-    }
+    body.dark .btn-whatsapp { color: #4ade80; }
+    .btn-whatsapp:hover { background: #25d366; color: #ffffff; border-color: #25d366; }
+    .btn-whatsapp svg { width: 15px; height: 15px; fill: currentColor; flex-shrink: 0; }
 
     .btn-danger {
       background: rgba(220, 38, 38, 0.12);
@@ -149,7 +132,7 @@
       border-color: rgba(220, 38, 38, 0.25);
     }
     .btn-danger:hover { background: var(--danger); color: #fff; }
-    .btn-sm { padding: 0.38rem 0.7rem; font-size: 0.79rem; border-radius: 8px; }
+    .btn-sm { padding: 0.38rem 0.7rem; font-size: 0.78rem; border-radius: 8px; }
 
     /* Hero */
     .hero {
@@ -218,33 +201,9 @@
       margin-bottom: 0.9rem;
     }
 
-    .hero h1 {
-      font-size: clamp(1.75rem, 3.6vw, 2.85rem);
-      font-weight: 800;
-      line-height: 1.15;
-      margin-bottom: 0.45rem;
-    }
-
-    .hero-subtitle {
-      font-size: clamp(1.15rem, 2.2vw, 1.55rem);
-      font-weight: 700;
-      color: #fde047;
-      margin-bottom: 1rem;
-      min-height: 1.5em;
-      display: flex;
-      align-items: center;
-    }
-
-    .typing-cursor {
-      display: inline-block;
-      width: 3px;
-      height: 1.1em;
-      background-color: #fde047;
-      margin-left: 5px;
-      border-radius: 2px;
-      animation: blinkCaret 0.75s step-end infinite;
-    }
-
+    .hero h1 { font-size: clamp(1.75rem, 3.6vw, 2.85rem); font-weight: 800; line-height: 1.15; margin-bottom: 0.45rem; }
+    .hero-subtitle { font-size: clamp(1.15rem, 2.2vw, 1.55rem); font-weight: 700; color: #fde047; margin-bottom: 1rem; min-height: 1.5em; display: flex; align-items: center; }
+    .typing-cursor { display: inline-block; width: 3px; height: 1.1em; background-color: #fde047; margin-left: 5px; border-radius: 2px; animation: blinkCaret 0.75s step-end infinite; }
     @keyframes blinkCaret { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
 
     .hero-desc { max-width: 680px; color: #dbeafe; font-size: 0.98rem; margin-bottom: 1.5rem; }
@@ -288,11 +247,13 @@
     .main-col { display: flex; flex-direction: column; gap: 1.25rem; }
     .admin-only { display: none; }
     body.is-admin .admin-only { display: block; }
+    .upload-only { display: none; }
+    body.can-upload .upload-only { display: block; }
 
     .upload-card { border: 2px dashed var(--border); }
     .upload-card.dragover { border-color: var(--dit-blue); background: rgba(15, 76, 156, 0.06); }
     .upload-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; }
-    .form-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.75rem; margin-bottom: 0.9rem; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-bottom: 0.9rem; }
     .form-group { display: flex; flex-direction: column; gap: 0.3rem; }
     .form-group label { font-size: 0.76rem; font-weight: 600; color: var(--text-muted); }
     .form-control {
@@ -316,18 +277,26 @@
     .progress-wrap { flex: 1; min-width: 220px; display: none; }
     .progress-wrap.active { display: block; }
 
+    /* Allowed Uploaders Panel */
+    .contrib-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+      padding: 0.6rem 0.85rem; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
     /* Toolbar */
-    .toolbar { display: flex; flex-direction: column; gap: 0.9rem; }
+    .toolbar { display: flex; flex-direction: column; gap: 0.85rem; }
     .toolbar-top { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
     .search-box { flex: 1; min-width: 220px; position: relative; }
     .search-box input { padding-left: 2.2rem; }
     .search-icon { position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 0.9rem; }
-    .cat-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-    .cat-pill {
-      padding: 0.4rem 0.85rem; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--surface-2); color: var(--text); font-size: 0.8rem; font-weight: 600; cursor: pointer; font-family: inherit;
+    .cat-pills, .module-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .cat-pill, .mod-pill {
+      padding: 0.36rem 0.8rem; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.78rem; font-weight: 600; cursor: pointer; font-family: inherit;
     }
     .cat-pill.active { background: var(--dit-navy); color: #fff; border-color: var(--dit-navy); }
+    .mod-pill.active { background: var(--dit-blue); color: #fff; border-color: var(--dit-blue); }
     body.dark .cat-pill.active { background: var(--dit-accent); color: #071e42; border-color: var(--dit-accent); }
 
     /* Files Grid */
@@ -347,14 +316,16 @@
     .file-module { font-size: 0.78rem; color: var(--dit-blue); font-weight: 700; margin-top: 0.2rem; }
     body.dark .file-module { color: #60a5fa; }
     .file-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.65rem; }
-    .tag { font-size: 0.72rem; padding: 0.18rem 0.52rem; border-radius: 6px; background: var(--surface-2); color: var(--text-muted); font-weight: 600; }
+    .tag { font-size: 0.71rem; padding: 0.16rem 0.5rem; border-radius: 6px; background: var(--surface-2); color: var(--text-muted); font-weight: 600; }
     .tag.exam { background: rgba(234, 179, 8, 0.18); color: #a16207; }
     body.dark .tag.exam { color: #fde047; }
+    .tag.new-badge { background: rgba(22, 163, 74, 0.15); color: var(--success); }
+    .tag.hot-badge { background: rgba(239, 68, 68, 0.15); color: #dc2626; }
     .tag.private { background: rgba(220, 38, 38, 0.14); color: var(--danger); }
-    .file-desc { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.55rem; }
+    .file-desc { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem; }
     .file-meta {
-      display: flex; align-items: center; justify-content: space-between; font-size: 0.75rem;
-      color: var(--text-muted); padding-top: 0.55rem; border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; font-size: 0.74rem;
+      color: var(--text-muted); padding-top: 0.55rem; border-top: 1px solid var(--border); gap: 0.5rem; flex-wrap: wrap;
     }
     .file-actions { display: flex; gap: 0.38rem; flex-wrap: wrap; margin-top: 0.65rem; }
     .empty-state { text-align: center; padding: 3rem 1.5rem; color: var(--text-muted); }
@@ -370,7 +341,7 @@
       border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
       display: flex; flex-direction: column; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
     }
-    .modal.modal-sm { max-width: 420px; }
+    .modal.modal-sm { max-width: 440px; }
     .modal-header { padding: 0.9rem 1.2rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
     .modal-body { padding: 1.15rem; overflow: auto; flex: 1; background: var(--bg); display: flex; align-items: center; justify-content: center; min-height: 220px; }
     .preview-frame { width: 100%; height: 70vh; border: none; border-radius: 8px; background: #fff; }
@@ -396,9 +367,7 @@
       .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .workspace { grid-template-columns: 1fr; }
       .sidebar { position: static; }
-      .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-    @media (max-width: 540px) { .form-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -413,8 +382,9 @@
         </div>
       </a>
       <div class="nav-actions">
-        <button id="adminAuthBtn" class="btn btn-primary btn-sm" type="button">🔐 Admin Login</button>
-        <button id="themeToggle" class="btn btn-outline-light btn-sm" type="button">🌙 Dark Mode</button>
+        <button id="contribAuthBtn" class="btn btn-primary btn-sm" type="button">🎓 Upload Access</button>
+        <button id="adminAuthBtn" class="btn btn-outline-light btn-sm" type="button">🔐 Owner Login</button>
+        <button id="themeToggle" class="btn btn-outline-light btn-sm" type="button">🌙 Dark</button>
       </div>
     </div>
   </nav>
@@ -439,23 +409,23 @@
           <span id="typingSubtitleText"></span><span class="typing-cursor" aria-hidden="true"></span>
         </div>
         <p class="hero-desc">
-          Cloud-hosted digital archive for <strong>Lecture Notes, Past Exam Papers, Labs, Assignments</strong>,
-          and large documents across every semester — accessible from your phone, laptop, or shared directly to WhatsApp with one click.
+          A shared digital library for <strong>Lecture Notes, Past Exam Papers, Lab Solutions, and Reference Books</strong> across every semester.
+          Browse freely, preview before downloading, share to WhatsApp in one tap, or contribute notes with an authorized class access code.
         </p>
 
         <div class="hero-cta">
-          <a href="#archiveExplorer" class="btn btn-primary">📚 Browse Archives</a>
-          <a href="#uploadSection" id="heroUploadBtn" class="btn btn-outline-light" style="display:none;">⬆️ Upload Files</a>
+          <a href="#archiveExplorer" class="btn btn-primary">📚 Browse & Download Notes</a>
+          <button id="heroContribBtn" type="button" class="btn btn-outline-light">⬆️ Contribute / Upload Notes</button>
         </div>
 
         <div class="stats-grid">
           <div class="stat-card">
-            <div class="stat-label">Total Files</div>
+            <div class="stat-label">Available Files</div>
             <div class="stat-value" id="statTotalFiles">0</div>
           </div>
           <div class="stat-card">
-            <div class="stat-label">Archive Size</div>
-            <div class="stat-value" id="statTotalSize">0 MB</div>
+            <div class="stat-label">Total Downloads</div>
+            <div class="stat-value" id="statTotalDownloads">0</div>
           </div>
           <div class="stat-card">
             <div class="stat-label">Notes & Slides</div>
@@ -482,7 +452,7 @@
           <div class="sidebar-title">💾 Server Storage</div>
           <div class="storage-box">
             <div style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:700;">
-              <span>Disk Usage</span>
+              <span>Archive Usage</span>
               <span id="storagePercent">0%</span>
             </div>
             <div class="storage-bar">
@@ -494,11 +464,11 @@
       </aside>
 
       <section class="main-col">
-        <!-- Admin Upload Panel -->
-        <div id="uploadSection" class="panel upload-card admin-only">
+        <!-- Upload Panel (Visible to Admin AND Allowed Contributors) -->
+        <div id="uploadSection" class="panel upload-card upload-only">
           <div class="upload-header">
-            <h2>📤 Upload Files to Server (Large MBs Supported)</h2>
-            <span style="font-size:0.78rem; color:var(--text-muted);">Accessible from phone & shareable directly to WhatsApp</span>
+            <h2>📤 Upload Notes or Past Exams</h2>
+            <span id="uploaderBadge" style="font-size:0.8rem; font-weight:700; color:var(--dit-blue);"></span>
           </div>
 
           <form id="uploadForm">
@@ -518,15 +488,15 @@
                 </select>
               </div>
               <div class="form-group">
-                <label for="upModule">Module Code / Name</label>
+                <label for="upModule">Module Code / Name *</label>
                 <input id="upModule" list="moduleSuggestions" class="form-control" placeholder="e.g. COU 07101" required />
                 <datalist id="moduleSuggestions"></datalist>
               </div>
-              <div class="form-group">
+              <div class="form-group admin-only">
                 <label for="upVisibility">Visibility</label>
                 <select id="upVisibility" class="form-control">
                   <option value="public">🌍 Public (Everyone)</option>
-                  <option value="private">🔒 Private (WhatsApp Link Only)</option>
+                  <option value="private">🔒 Private (Link Only)</option>
                 </select>
               </div>
               <div class="form-group">
@@ -553,24 +523,42 @@
               </div>
               <div style="display:flex; gap:0.5rem; margin-left:auto;">
                 <button type="button" id="clearPendingBtn" class="btn btn-outline btn-sm" style="display:none;">Clear</button>
-                <button type="submit" class="btn btn-blue" id="saveFilesBtn">☁️ Upload to Server</button>
+                <button type="submit" class="btn btn-blue" id="saveFilesBtn">☁️ Upload to Archive</button>
               </div>
             </div>
           </form>
         </div>
 
-        <!-- Search & Filter -->
+        <!-- Admin Only: Manage Allowed Uploaders -->
+        <div id="contributorsPanel" class="panel admin-only">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:0.9rem;">
+            <div>
+              <h3 style="font-size:1.05rem;">👥 Allowed Uploaders (Trusted Classmates)</h3>
+              <p style="font-size:0.8rem; color:var(--text-muted);">Create access codes for classmates you allow to upload documents. They cannot delete files.</p>
+            </div>
+          </div>
+
+          <form id="addContribForm" style="display:flex; gap:0.65rem; flex-wrap:wrap; margin-bottom:1rem;">
+            <input id="contribName" class="form-control" style="flex:1; min-width:180px;" placeholder="Classmate Name (e.g. Neema Hassan)" required />
+            <input id="contribCode" class="form-control" style="flex:1; min-width:160px;" placeholder="Access Code (min 4 chars)" minlength="4" required />
+            <button type="submit" class="btn btn-blue btn-sm">+ Allow Uploader</button>
+          </form>
+
+          <div id="contributorsList" style="display:flex; flex-direction:column; gap:0.5rem;"></div>
+        </div>
+
+        <!-- Search & Attractive Discovery Filters -->
         <div id="archiveExplorer" class="panel toolbar">
           <div class="toolbar-top">
             <div class="search-box">
               <span class="search-icon">🔍</span>
-              <input id="searchInput" class="form-control" placeholder="Search by file name, module code, or description..." />
+              <input id="searchInput" class="form-control" placeholder="Search by file name, module code, uploader, or topic..." />
             </div>
-            <select id="sortSelect" class="form-control" style="width:auto; min-width:165px;">
-              <option value="newest">Newest First</option>
-              <option value="largest">Largest Size (MB)</option>
-              <option value="name">Name (A - Z)</option>
-              <option value="module">Module / Subject</option>
+            <select id="sortSelect" class="form-control" style="width:auto; min-width:175px;">
+              <option value="newest">🆕 Newest First</option>
+              <option value="popular">🔥 Most Downloaded</option>
+              <option value="largest">📦 Largest Size (MB)</option>
+              <option value="name">🔤 Name (A - Z)</option>
             </select>
           </div>
 
@@ -582,6 +570,8 @@
             <button class="cat-pill" data-cat="assignments">📄 Assignments</button>
             <button class="cat-pill" data-cat="books">📚 Books</button>
           </div>
+
+          <div class="module-pills" id="modulePills"></div>
         </div>
 
         <div id="filesContainer"></div>
@@ -591,7 +581,7 @@
 
   <footer>
     <strong>Dar es Salaam Institute of Technology (DIT)</strong> — BENG25COE Learning Archives<br />
-    Bibititi & Morogoro Rd Junction, Dar es Salaam • Accessible Anywhere.
+    Bibititi & Morogoro Rd Junction, Dar es Salaam • Built for Computer Engineering Students.
   </footer>
 
   <!-- Preview Modal -->
@@ -603,10 +593,7 @@
           <div id="modalSub" style="font-size:0.78rem; color:var(--text-muted);"></div>
         </div>
         <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-          <button id="modalWaBtn" class="btn btn-whatsapp btn-sm" type="button">
-            <svg viewBox="0 0 32 32"><path d="M16 .5C7.4.5.5 7.4.5 16c0 2.8.7 5.5 2.1 7.9L.4 31.6l7.9-2.1c2.3 1.3 5 2 7.7 2 8.6 0 15.5-6.9 15.5-15.5S24.6.5 16 .5zm0 28.4c-2.4 0-4.8-.6-6.9-1.8l-.5-.3-4.7 1.2 1.3-4.6-.3-.5c-1.3-2.1-2-4.5-2-7 0-7.2 5.9-13.1 13.1-13.1 7.2 0 13.1 5.9 13.1 13.1 0 7.2-5.9 13.1-13.1 13.1zm7.2-9.8c-.4-.2-2.3-1.1-2.7-1.3-.4-.1-.6-.2-.9.2-.3.4-1 1.3-1.2 1.5-.2.2-.4.3-.8.1-.4-.2-1.7-.6-3.2-2-1.2-1.1-2-2.4-2.2-2.8-.2-.4 0-.6.2-.8.2-.2.4-.5.6-.7.2-.2.3-.4.4-.6.1-.2.1-.5 0-.7-.1-.2-.9-2.1-1.2-2.9-.3-.8-.6-.7-.9-.7h-.8c-.3 0-.7.1-1.1.5-.4.4-1.4 1.4-1.4 3.4s1.5 3.9 1.7 4.2c.2.3 2.9 4.5 7.1 6.3 1 .4 1.8.7 2.4.9 1 .3 1.9.3 2.6.2.8-.1 2.3-.9 2.6-1.8.3-.9.3-1.7.2-1.8-.1-.2-.3-.3-.7-.5z"/></svg>
-            WhatsApp
-          </button>
+          <button id="modalWaBtn" class="btn btn-whatsapp btn-sm" type="button">WhatsApp</button>
           <a id="modalDownloadBtn" class="btn btn-blue btn-sm">⬇️ Download</a>
           <button id="closeModalBtn" class="btn btn-outline btn-sm" type="button">✕ Close</button>
         </div>
@@ -619,61 +606,81 @@
   <div class="modal-backdrop" id="loginModal">
     <div class="modal modal-sm">
       <div class="modal-header">
-        <strong>🔐 Admin Login</strong>
+        <strong>🔐 Owner (Admin) Login</strong>
         <button id="closeLoginBtn" class="btn btn-outline btn-sm" type="button">✕</button>
       </div>
       <div class="modal-body" style="display:block; background:var(--surface);">
         <form id="loginForm" style="display:flex; flex-direction:column; gap:0.9rem;">
-          <p style="font-size:0.84rem; color:var(--text-muted);">
-            Sign in as Archive Owner to upload files, manage Private/Public visibility, or delete documents.
-          </p>
+          <p style="font-size:0.84rem; color:var(--text-muted);">Sign in as Archive Owner to manage files, approve/remove allowed uploaders, or edit details.</p>
           <div class="form-group">
             <label for="adminPassword">Admin Password</label>
             <input id="adminPassword" type="password" class="form-control" placeholder="Enter admin password..." required />
           </div>
-          <button type="submit" class="btn btn-blue">Sign In</button>
+          <button type="submit" class="btn btn-blue">Sign In as Owner</button>
         </form>
       </div>
     </div>
   </div>
 
-  <!-- Edit File Modal -->
-<div class="modal-backdrop" id="editModal">
-  <div class="modal modal-sm">
-    <div class="modal-header">
-      <strong>✏️ Organize / Edit File</strong>
-      <button id="closeEditBtn" class="btn btn-outline btn-sm" type="button">✕</button>
-    </div>
-    <div class="modal-body" style="display:block; background:var(--surface);">
-      <form id="editForm" style="display:flex; flex-direction:column; gap:0.8rem;">
-        <input type="hidden" id="editFileId" />
-        <div class="form-group">
-          <label>Semester</label>
-          <select id="editSemester" class="form-control"></select>
-        </div>
-        <div class="form-group">
-          <label>Category</label>
-          <select id="editCategory" class="form-control">
-            <option value="notes">📘 Lecture Notes & Slides</option>
-            <option value="exams">📝 Past Exams & Tests</option>
-            <option value="labs">💻 Labs, Code & Projects</option>
-            <option value="assignments">📄 Assignments & Reports</option>
-            <option value="books">📚 Books & References</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Module Code / Name</label>
-          <input id="editModule" class="form-control" required />
-        </div>
-        <div class="form-group">
-          <label>Short Note</label>
-          <input id="editDesc" class="form-control" />
-        </div>
-        <button type="submit" class="btn btn-blue">Save Changes</button>
-      </form>
+  <!-- Contributor Upload Access Modal -->
+  <div class="modal-backdrop" id="contribModal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <strong>🎓 Classmate Upload Access</strong>
+        <button id="closeContribBtn" class="btn btn-outline btn-sm" type="button">✕</button>
+      </div>
+      <div class="modal-body" style="display:block; background:var(--surface);">
+        <form id="contribLoginForm" style="display:flex; flex-direction:column; gap:0.9rem;">
+          <p style="font-size:0.84rem; color:var(--text-muted);">
+            Only authorized BENG25COE classmates can upload notes. Enter the personal access code given to you by the archive owner.
+          </p>
+          <div class="form-group">
+            <label for="contribPassInput">Upload Access Code</label>
+            <input id="contribPassInput" type="password" class="form-control" placeholder="Enter your access code..." required />
+          </div>
+          <button type="submit" class="btn btn-primary">Unlock Upload Form</button>
+        </form>
+      </div>
     </div>
   </div>
-</div>
+
+  <!-- Edit File Modal (Admin Only) -->
+  <div class="modal-backdrop" id="editModal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <strong>✏️ Organize / Edit File</strong>
+        <button id="closeEditBtn" class="btn btn-outline btn-sm" type="button">✕</button>
+      </div>
+      <div class="modal-body" style="display:block; background:var(--surface);">
+        <form id="editForm" style="display:flex; flex-direction:column; gap:0.8rem;">
+          <input type="hidden" id="editFileId" />
+          <div class="form-group">
+            <label>Semester</label>
+            <select id="editSemester" class="form-control"></select>
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <select id="editCategory" class="form-control">
+              <option value="notes">📘 Lecture Notes & Slides</option>
+              <option value="exams">📝 Past Exams & Tests</option>
+              <option value="labs">💻 Labs, Code & Projects</option>
+              <option value="assignments">📄 Assignments & Reports</option>
+              <option value="books">📚 Books & References</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Module Code / Name</label>
+            <input id="editModule" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label>Short Note</label>
+            <input id="editDesc" class="form-control" />
+          </div>
+          <button type="submit" class="btn btn-blue">Save Changes</button>
+        </form>
+      </div>
+    </div>
+  </div>
 
   <div class="toast" id="toast"></div>
 
@@ -682,7 +689,7 @@
 
     const SEMESTERS = [
       { id: "all", label: "All Semesters" },
-      { id: "INBOX", label: "📥 WhatsApp Inbox" },
+      { id: "INBOX", label: "📥 WhatsApp Inbox", adminOnly: true },
       { id: "Y1S1", label: "Year 1 • Semester 1" },
       { id: "Y1S2", label: "Year 1 • Semester 2" },
       { id: "Y2S1", label: "Year 2 • Semester 1" },
@@ -718,9 +725,13 @@
 
     let allFiles = [];
     let pendingFiles = [];
+    let currentRole = "guest";
+    let currentUserName = "Guest";
     let isAdmin = false;
+    let canUpload = false;
     let activeSemester = "all";
     let activeCategory = "all";
+    let activeModule = "all";
 
     function startTypingSubtitle() {
       const target = document.getElementById("typingSubtitleText");
@@ -768,7 +779,6 @@
       setTimeout(() => t.classList.remove("show"), 3200);
     }
 
-    // Build Direct WhatsApp URL (No manual copying needed!)
     function getWhatsAppShareUrl(file) {
       const shareUrl = `${window.location.origin}/s/${file.share_token}`;
       const semObj = SEMESTERS.find(s => s.id === file.semester);
@@ -778,28 +788,24 @@
         `📚 *DIT - BENG25COE Learning Archives*\n` +
         `📄 File: *${file.name}*\n` +
         `📘 Module: ${file.module || "General"} (${semLabel})\n` +
-        `📦 Size: ${formatBytes(file.size)}\n` +
-        `⬇️ Download here: ${shareUrl}`;
+        `📦 Size: ${formatBytes(file.size)}\n\n` +
+        `⬇️ *Download here:*\n${shareUrl}`;
 
-        
       return `https://wa.me/?text=${encodeURIComponent(message)}`;
     }
 
     async function loadLogo() {
       const heroLogo = document.getElementById("heroLogo");
       const navLogo = document.getElementById("navLogo");
-
       try {
         const res = await fetch("/api/logo?t=" + Date.now());
         if (res.ok) {
-          const blob = await res.blob();
-          const url = URL.createObjectURL(blob);
+          const url = URL.createObjectURL(await res.blob());
           heroLogo.src = url;
           navLogo.src = url;
           return;
         }
       } catch {}
-
       let idx = 0;
       const tryNext = () => {
         if (idx < OFFICIAL_LOGO_URLS.length) {
@@ -817,18 +823,89 @@
       tryNext();
     }
 
-    function applyAdminUI() {
+    function applyAuthUI() {
       document.body.classList.toggle("is-admin", isAdmin);
-      const authBtn = document.getElementById("adminAuthBtn");
-      const heroUp = document.getElementById("heroUploadBtn");
+      document.body.classList.toggle("can-upload", canUpload);
+
+      const adminBtn = document.getElementById("adminAuthBtn");
+      const contribBtn = document.getElementById("contribAuthBtn");
+      const heroContribBtn = document.getElementById("heroContribBtn");
+      const uploaderBadge = document.getElementById("uploaderBadge");
+
       if (isAdmin) {
-        authBtn.textContent = "🔓 Logout (Admin)";
-        heroUp.style.display = "inline-flex";
+        adminBtn.textContent = "👑 Owner (Logout)";
+        contribBtn.style.display = "none";
+        heroContribBtn.textContent = "⬆️ Upload Files";
+        uploaderBadge.textContent = "Signed in as: Owner (Admin)";
+      } else if (canUpload) {
+        adminBtn.style.display = "none";
+        contribBtn.textContent = `👤 ${currentUserName} (Logout)`;
+        contribBtn.style.display = "inline-flex";
+        heroContribBtn.textContent = "⬆️ Upload Notes Now";
+        uploaderBadge.textContent = `Uploading as: ${currentUserName}`;
       } else {
-        authBtn.textContent = "🔐 Admin Login";
-        heroUp.style.display = "none";
+        adminBtn.textContent = "🔐 Owner Login";
+        adminBtn.style.display = "none";
+        contribBtn.textContent = "🎓 Upload Access";
+        contribBtn.style.display = "inline-flex";
+        heroContribBtn.textContent = "⬆️ Contribute / Upload Notes";
+        uploaderBadge.textContent = "";
       }
+
+      document.getElementById("upSemester").innerHTML = SEMESTERS
+        .filter(s => s.id !== "all" && (!s.adminOnly || isAdmin))
+        .map(s => `<option value="${s.id}">${s.label}</option>`)
+        .join("");
     }
+
+    async function refreshContributors() {
+      if (!isAdmin) return;
+      const res = await fetch("/api/contributors");
+      if (!res.ok) return;
+      const list = await res.json();
+      const box = document.getElementById("contributorsList");
+      if (!list.length) {
+        box.innerHTML = `<p style="font-size:0.82rem; color:var(--text-muted);">No classmates added yet. Add one above so they can upload notes.</p>`;
+        return;
+      }
+      box.innerHTML = list.map(c => `
+        <div class="contrib-row">
+          <div>
+            <strong>👤 ${escapeHtml(c.name)}</strong>
+            <span style="font-size:0.75rem; margin-left:0.5rem; color:${c.active ? "var(--success)" : "var(--danger)"}; font-weight:700;">
+              ${c.active ? "● Active" : "● Disabled"}
+            </span>
+          </div>
+          <div style="display:flex; gap:0.4rem;">
+            <button class="btn btn-outline btn-sm" onclick="toggleContributor('${c.id}', ${!c.active})">
+              ${c.active ? "Disable" : "Enable"}
+            </button>
+            <button class="btn btn-danger btn-sm" onclick="deleteContributor('${c.id}', '${escapeHtml(c.name)}')">Remove</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.toggleContributor = async function(id, nextActive) {
+      const res = await fetch(`/api/contributors/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ active: nextActive })
+      });
+      if (res.ok) {
+        showToast(nextActive ? "Uploader enabled." : "Uploader disabled.");
+        await refreshContributors();
+      }
+    };
+
+    window.deleteContributor = async function(id, name) {
+      if (!confirm(`Remove "${name}" from allowed uploaders?`)) return;
+      const res = await fetch(`/api/contributors/${id}`, { method: "DELETE" });
+      if (res.ok) {
+        showToast("Uploader removed.");
+        await refreshContributors();
+      }
+    };
 
     async function refreshData() {
       const [meRes, filesRes, storageRes] = await Promise.all([
@@ -836,9 +913,12 @@
         fetch("/api/files"),
         fetch("/api/storage")
       ]);
-      const meData = await meRes.json();
-      isAdmin = !!meData.is_admin;
-      applyAdminUI();
+      const me = await meRes.json();
+      currentRole = me.role;
+      currentUserName = me.name;
+      isAdmin = !!me.is_admin;
+      canUpload = !!me.can_upload;
+      applyAuthUI();
 
       allFiles = await filesRes.json();
       const st = await storageRes.json();
@@ -847,24 +927,28 @@
       document.getElementById("storagePercent").textContent = `${pct}%`;
       document.getElementById("storageFill").style.width = `${pct}%`;
       document.getElementById("storageText").textContent =
-        `Archive: ${formatBytes(st.archive_bytes)} • Free on server: ${formatBytes(st.disk_free)}`;
+        `Archive: ${formatBytes(st.archive_bytes)} • Free: ${formatBytes(st.disk_free)}`;
 
       renderSemesters();
+      renderModulePills();
       updateStats();
       renderFiles();
+      await refreshContributors();
     }
 
     function renderSemesters() {
       const list = document.getElementById("semesterList");
-      list.innerHTML = SEMESTERS.map(sem => {
-        const count = sem.id === "all" ? allFiles.length : allFiles.filter(f => f.semester === sem.id).length;
-        return `
-          <button type="button" class="sem-btn ${activeSemester === sem.id ? "active" : ""}" data-sem="${sem.id}">
-            <span>${sem.label}</span>
-            <span class="sem-count">${count}</span>
-          </button>
-        `;
-      }).join("");
+      list.innerHTML = SEMESTERS
+        .filter(s => !s.adminOnly || isAdmin)
+        .map(sem => {
+          const count = sem.id === "all" ? allFiles.length : allFiles.filter(f => f.semester === sem.id).length;
+          return `
+            <button type="button" class="sem-btn ${activeSemester === sem.id ? "active" : ""}" data-sem="${sem.id}">
+              <span>${sem.label}</span>
+              <span class="sem-count">${count}</span>
+            </button>
+          `;
+        }).join("");
       list.querySelectorAll(".sem-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           activeSemester = btn.dataset.sem;
@@ -874,10 +958,34 @@
       });
     }
 
+    function renderModulePills() {
+      const modules = [...new Set(allFiles.map(f => (f.module || "").trim()).filter(Boolean))].sort();
+      const box = document.getElementById("modulePills");
+      if (!modules.length) {
+        box.innerHTML = "";
+        return;
+      }
+      if (activeModule !== "all" && !modules.includes(activeModule)) activeModule = "all";
+
+      box.innerHTML = `
+        <button class="mod-pill ${activeModule === "all" ? "active" : ""}" data-mod="all">All Subjects</button>
+        ${modules.map(m => `
+          <button class="mod-pill ${activeModule === m ? "active" : ""}" data-mod="${escapeHtml(m)}">📘 ${escapeHtml(m)}</button>
+        `).join("")}
+      `;
+      box.querySelectorAll(".mod-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeModule = btn.dataset.mod;
+          renderModulePills();
+          renderFiles();
+        });
+      });
+    }
+
     function updateStats() {
-      const totalBytes = allFiles.reduce((a, f) => a + (f.size || 0), 0);
+      const totalDl = allFiles.reduce((a, f) => a + (f.downloads || 0), 0);
       document.getElementById("statTotalFiles").textContent = allFiles.length;
-      document.getElementById("statTotalSize").textContent = formatBytes(totalBytes);
+      document.getElementById("statTotalDownloads").textContent = totalDl;
       document.getElementById("statNotes").textContent = allFiles.filter(f => f.category === "notes").length;
       document.getElementById("statExams").textContent = allFiles.filter(f => f.category === "exams").length;
 
@@ -893,36 +1001,42 @@
       let filtered = allFiles.filter(f => {
         const semMatch = activeSemester === "all" || f.semester === activeSemester;
         const catMatch = activeCategory === "all" || f.category === activeCategory;
+        const modMatch = activeModule === "all" || (f.module || "").trim() === activeModule;
         const qMatch = !query ||
           (f.name || "").toLowerCase().includes(query) ||
           (f.module || "").toLowerCase().includes(query) ||
+          (f.uploadedBy || "").toLowerCase().includes(query) ||
           (f.description || "").toLowerCase().includes(query);
-        return semMatch && catMatch && qMatch;
+        return semMatch && catMatch && modMatch && qMatch;
       });
 
       filtered.sort((a, b) => {
         if (sortBy === "newest") return b.createdAt - a.createdAt;
+        if (sortBy === "popular") return (b.downloads || 0) - (a.downloads || 0);
         if (sortBy === "largest") return (b.size || 0) - (a.size || 0);
         if (sortBy === "name") return (a.name || "").localeCompare(b.name || "");
-        if (sortBy === "module") return (a.module || "").localeCompare(b.module || "");
         return 0;
       });
 
-      if (filtered.length === 0) {
+      if (!filtered.length) {
         container.innerHTML = `
           <div class="panel empty-state">
             <div style="font-size:3rem;">🗂️</div>
             <h3>No files found in this section yet</h3>
-            <p style="margin-top:0.35rem;">${isAdmin ? "Upload notes or past exams using the form above." : "Check another semester or category."}</p>
+            <p style="margin-top:0.35rem;">Try switching semester/subject filters, or contribute notes if you have an upload code.</p>
           </div>`;
         return;
       }
+
+      const threeDaysAgo = Date.now() - (72 * 3600 * 1000);
 
       container.innerHTML = `<div class="files-grid">${filtered.map(file => {
         const cat = CATEGORY_META[file.category] || { short: file.category };
         const semObj = SEMESTERS.find(s => s.id === file.semester);
         const dateStr = new Date(file.createdAt).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
         const waHref = getWhatsAppShareUrl(file);
+        const isNew = file.createdAt >= threeDaysAgo;
+        const isHot = (file.downloads || 0) >= 5;
 
         return `
           <article class="file-card">
@@ -937,6 +1051,8 @@
               <div class="file-tags">
                 <span class="tag">${escapeHtml(semObj ? semObj.label : file.semester)}</span>
                 <span class="tag ${file.category === "exams" ? "exam" : ""}">${escapeHtml(cat.short)}</span>
+                ${isNew ? `<span class="tag new-badge">🆕 New</span>` : ""}
+                ${isHot ? `<span class="tag hot-badge">🔥 Popular</span>` : ""}
                 ${file.visibility === "private" ? `<span class="tag private">🔒 Private</span>` : ""}
               </div>
               ${file.description ? `<p class="file-desc">${escapeHtml(file.description)}</p>` : ""}
@@ -944,21 +1060,19 @@
 
             <div>
               <div class="file-meta">
-                <span><strong>${formatBytes(file.size)}</strong> • ${file.downloads || 0} dl</span>
-                <span>${dateStr}</span>
+                <span>👤 ${escapeHtml(file.uploadedBy || "Admin")}</span>
+                <span><strong>${formatBytes(file.size)}</strong> • ${file.downloads || 0} dl • ${dateStr}</span>
               </div>
               <div class="file-actions">
                 <button class="btn btn-outline btn-sm" onclick="previewFile('${file.id}')">👁️ Preview</button>
                 <a class="btn btn-blue btn-sm" href="/api/files/${file.id}/download">⬇️ Download</a>
-                <a class="btn btn-whatsapp btn-sm" href="${waHref}" target="_blank" rel="noopener noreferrer" title="Share directly to WhatsApp">
-                  ${WA_ICON_SVG} WhatsApp
-                </a>
+                <a class="btn btn-whatsapp btn-sm" href="${waHref}" target="_blank" rel="noopener noreferrer">${WA_ICON_SVG} WhatsApp</a>
                 ${isAdmin ? `
+                  <button class="btn btn-outline btn-sm" onclick="openEditModal('${file.id}')" title="Edit Details">✏️</button>
                   <button class="btn btn-outline btn-sm" onclick="toggleVisibility('${file.id}', '${file.visibility}')" title="Toggle Public/Private">
                     ${file.visibility === "public" ? "🌍" : "🔒"}
                   </button>
                   <button class="btn btn-danger btn-sm" onclick="deleteFile('${file.id}')" style="margin-left:auto;">🗑️</button>
-                  <button class="btn btn-outline btn-sm" onclick="openEditModal('${file.id}')" title="Move / Edit Details">✏️</button>
                 ` : ""}
               </div>
             </div>
@@ -966,6 +1080,19 @@
         `;
       }).join("")}</div>`;
     }
+
+    window.openEditModal = function(id) {
+      const file = allFiles.find(f => f.id === id);
+      if (!file) return;
+      document.getElementById("editFileId").value = file.id;
+      document.getElementById("editSemester").innerHTML = SEMESTERS.filter(s => s.id !== "all")
+        .map(s => `<option value="${s.id}">${s.label}</option>`).join("");
+      document.getElementById("editSemester").value = file.semester;
+      document.getElementById("editCategory").value = file.category;
+      document.getElementById("editModule").value = file.module || "";
+      document.getElementById("editDesc").value = file.description || "";
+      document.getElementById("editModal").classList.add("open");
+    };
 
     window.toggleVisibility = async function(id, current) {
       const next = current === "public" ? "private" : "public";
@@ -995,24 +1122,9 @@
       if (!file) return;
       const modal = document.getElementById("previewModal");
       document.getElementById("modalTitle").textContent = file.name;
-      document.getElementById("modalSub").textContent = `${file.module} • ${formatBytes(file.size)}`;
+      document.getElementById("modalSub").textContent = `${file.module} • ${formatBytes(file.size)} • Uploaded by ${file.uploadedBy}`;
       document.getElementById("modalDownloadBtn").href = `/api/files/${id}/download`;
-      document.getElementById("modalWaBtn").onclick = () => {
-        window.open(getWhatsAppShareUrl(file), "_blank", "noopener,noreferrer");
-      };
-
-      window.openEditModal = function(id) {
-  const file = allFiles.find(f => f.id === id);
-  if (!file) return;
-  document.getElementById("editFileId").value = file.id;
-  document.getElementById("editSemester").innerHTML = SEMESTERS.filter(s => s.id !== "all")
-    .map(s => `<option value="${s.id}">${s.label}</option>`).join("");
-  document.getElementById("editSemester").value = file.semester;
-  document.getElementById("editCategory").value = file.category;
-  document.getElementById("editModule").value = file.module || "";
-  document.getElementById("editDesc").value = file.description || "";
-  document.getElementById("editModal").classList.add("open");
-};
+      document.getElementById("modalWaBtn").onclick = () => window.open(getWhatsAppShareUrl(file), "_blank", "noopener,noreferrer");
 
       const body = document.getElementById("modalBody");
       const viewUrl = `/api/files/${id}/view`;
@@ -1027,7 +1139,7 @@
         body.innerHTML = `<video src="${viewUrl}" controls style="max-width:100%; max-height:70vh; border-radius:10px;"></video>`;
       } else if (mime.startsWith("audio/") || ["mp3", "wav", "m4a"].includes(ext)) {
         body.innerHTML = `<audio src="${viewUrl}" controls style="width:100%;"></audio>`;
-      } else if (mime.startsWith("text/") || ["txt", "md", "c", "cpp", "h", "py", "java", "js", "html", "css", "json", "sql", "csv"].includes(ext)) {
+      } else if (mime.startsWith("text/") || ["txt", "md", "c", "cpp", "h", "py", "java", "js", "ts", "html", "css", "json", "sql", "csv"].includes(ext)) {
         if (file.size > 2 * 1024 * 1024) {
           body.innerHTML = `<p>File too large for text preview (${formatBytes(file.size)}). Click Download above.</p>`;
         } else {
@@ -1054,26 +1166,54 @@
 
     async function init() {
       startTypingSubtitle();
-      document.getElementById("upSemester").innerHTML = SEMESTERS.filter(s => s.id !== "all")
-        .map(s => `<option value="${s.id}">${s.label}</option>`).join("");
-
       if (localStorage.getItem("dit_theme") === "dark") {
         document.body.classList.add("dark");
-        document.getElementById("themeToggle").textContent = "☀️ Light Mode";
+        document.getElementById("themeToggle").textContent = "☀️ Light";
       }
       document.getElementById("themeToggle").addEventListener("click", () => {
         const dark = document.body.classList.toggle("dark");
         localStorage.setItem("dit_theme", dark ? "dark" : "light");
-        document.getElementById("themeToggle").textContent = dark ? "☀️ Light Mode" : "🌙 Dark Mode";
+        document.getElementById("themeToggle").textContent = dark ? "☀️ Light" : "🌙 Dark";
       });
 
       await loadLogo();
       await refreshData();
 
+      // Secret Owner Login: open via ?owner=1, Ctrl+Shift+L, or tap top-left logo 5 times
+      const openOwnerModal = () => {
+        if (!isAdmin) {
+          document.getElementById("loginModal").classList.add("open");
+          document.getElementById("adminPassword").focus();
+        }
+      };
+
+      if (new URLSearchParams(window.location.search).get("owner") === "1") {
+        openOwnerModal();
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "l") openOwnerModal();
+      });
+
+      let logoTaps = 0, tapTimer = null;
+      document.querySelector(".nav-brand").addEventListener("click", (e) => {
+        if (isAdmin) return;
+        logoTaps++;
+        clearTimeout(tapTimer);
+        tapTimer = setTimeout(() => { logoTaps = 0; }, 1500);
+        if (logoTaps >= 5) {
+          e.preventDefault();
+          logoTaps = 0;
+          openOwnerModal();
+        }
+      });
+
+      // Owner Login / Logout
       document.getElementById("adminAuthBtn").addEventListener("click", async () => {
         if (isAdmin) {
           await fetch("/api/logout", { method: "POST" });
-          showToast("Logged out of Admin mode.");
+          activeSemester = "all";
+          showToast("Logged out.");
           await refreshData();
         } else {
           document.getElementById("loginModal").classList.add("open");
@@ -1081,71 +1221,131 @@
         }
       });
 
-      document.getElementById("closeLoginBtn").addEventListener("click", () => {
-        document.getElementById("loginModal").classList.remove("open");
-      });
-
+      document.getElementById("closeLoginBtn").addEventListener("click", () => document.getElementById("loginModal").classList.remove("open"));
       document.getElementById("loginForm").addEventListener("submit", async (e) => {
         e.preventDefault();
-        const password = document.getElementById("adminPassword").value;
         const res = await fetch("/api/login", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ password })
+          body: JSON.stringify({ password: document.getElementById("adminPassword").value })
         });
         if (res.ok) {
           document.getElementById("adminPassword").value = "";
           document.getElementById("loginModal").classList.remove("open");
-          showToast("🔓 Admin mode unlocked!");
+          showToast("👑 Welcome back, Owner!");
           await refreshData();
         } else {
           showToast("❌ Incorrect Admin password.");
         }
       });
 
+      // Contributor Login / Logout
+      const openOrLogoutContrib = async () => {
+        if (canUpload && !isAdmin) {
+          await fetch("/api/logout", { method: "POST" });
+          showToast("Signed out of Upload Access.");
+          await refreshData();
+        } else if (canUpload) {
+          document.getElementById("uploadSection").scrollIntoView({ behavior: "smooth" });
+        } else {
+          document.getElementById("contribModal").classList.add("open");
+          document.getElementById("contribPassInput").focus();
+        }
+      };
+
+      document.getElementById("contribAuthBtn").addEventListener("click", openOrLogoutContrib);
+      document.getElementById("heroContribBtn").addEventListener("click", openOrLogoutContrib);
+      document.getElementById("closeContribBtn").addEventListener("click", () => document.getElementById("contribModal").classList.remove("open"));
+
+      document.getElementById("contribLoginForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const res = await fetch("/api/contributor-login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ passcode: document.getElementById("contribPassInput").value })
+        });
+        const data = await res.json();
+        if (res.ok) {
+          document.getElementById("contribPassInput").value = "";
+          document.getElementById("contribModal").classList.remove("open");
+          showToast(`🎓 Upload unlocked! Welcome, ${data.name}.`);
+          await refreshData();
+          document.getElementById("uploadSection").scrollIntoView({ behavior: "smooth" });
+        } else {
+          showToast("❌ " + (data.error || "Invalid access code."));
+        }
+      });
+
+      // Add Allowed Contributor (Admin)
+      document.getElementById("addContribForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const res = await fetch("/api/contributors", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: document.getElementById("contribName").value.trim(),
+            passcode: document.getElementById("contribCode").value.trim()
+          })
+        });
+        const data = await res.json();
+        if (res.ok) {
+          document.getElementById("contribName").value = "";
+          document.getElementById("contribCode").value = "";
+          showToast(`✅ ${data.name} can now upload!`);
+          await refreshContributors();
+        } else {
+          showToast("❌ " + (data.error || "Could not add uploader."));
+        }
+      });
+
+      // Edit Modal
+      document.getElementById("closeEditBtn").addEventListener("click", () => document.getElementById("editModal").classList.remove("open"));
+      document.getElementById("editForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const id = document.getElementById("editFileId").value;
+        const res = await fetch(`/api/files/${id}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            semester: document.getElementById("editSemester").value,
+            category: document.getElementById("editCategory").value,
+            module: document.getElementById("editModule").value.trim(),
+            description: document.getElementById("editDesc").value.trim()
+          })
+        });
+        if (res.ok) {
+          document.getElementById("editModal").classList.remove("open");
+          showToast("✅ File updated!");
+          await refreshData();
+        }
+      });
+
+      // Logo Upload
       document.getElementById("logoInput").addEventListener("change", async (e) => {
         const file = e.target.files[0];
         if (!file) return;
         const fd = new FormData();
         fd.append("logo", file);
         const res = await fetch("/api/logo", { method: "POST", body: fd });
-        if (res.ok) {
-          await loadLogo();
-          showToast("DIT logo updated!");
-        }
+        if (res.ok) { await loadLogo(); showToast("DIT logo updated!"); }
         e.target.value = "";
       });
-
       document.getElementById("resetLogoBtn").addEventListener("click", async () => {
         const res = await fetch("/api/logo", { method: "DELETE" });
-        if (res.ok) {
-          await loadLogo();
-          showToast("Default DIT logo restored.");
-        }
+        if (res.ok) { await loadLogo(); showToast("Default DIT logo restored."); }
       });
 
+      // Dropzone & Upload
       const dropzone = document.getElementById("dropzone");
       const fileInput = document.getElementById("fileInput");
       const uploadCard = document.getElementById("uploadSection");
 
       dropzone.addEventListener("click", () => fileInput.click());
-      fileInput.addEventListener("change", (e) => {
-        pendingFiles.push(...Array.from(e.target.files));
-        renderPendingFiles();
-        e.target.value = "";
-      });
-
+      fileInput.addEventListener("change", (e) => { pendingFiles.push(...Array.from(e.target.files)); renderPendingFiles(); e.target.value = ""; });
       ["dragenter", "dragover"].forEach(ev => uploadCard.addEventListener(ev, e => { e.preventDefault(); uploadCard.classList.add("dragover"); }));
       ["dragleave", "drop"].forEach(ev => uploadCard.addEventListener(ev, e => { e.preventDefault(); uploadCard.classList.remove("dragover"); }));
-      uploadCard.addEventListener("drop", (e) => {
-        pendingFiles.push(...Array.from(e.dataTransfer.files || []));
-        renderPendingFiles();
-      });
-
-      document.getElementById("clearPendingBtn").addEventListener("click", () => {
-        pendingFiles = [];
-        renderPendingFiles();
-      });
+      uploadCard.addEventListener("drop", (e) => { pendingFiles.push(...Array.from(e.dataTransfer.files || [])); renderPendingFiles(); });
+      document.getElementById("clearPendingBtn").addEventListener("click", () => { pendingFiles = []; renderPendingFiles(); });
 
       document.getElementById("uploadForm").addEventListener("submit", (e) => {
         e.preventDefault();
@@ -1156,8 +1356,8 @@
         fd.append("semester", document.getElementById("upSemester").value);
         fd.append("category", document.getElementById("upCategory").value);
         fd.append("module", document.getElementById("upModule").value.trim());
-        fd.append("visibility", document.getElementById("upVisibility").value);
         fd.append("description", document.getElementById("upNote").value.trim());
+        if (isAdmin) fd.append("visibility", document.getElementById("upVisibility").value);
 
         const btn = document.getElementById("saveFilesBtn");
         const wrap = document.getElementById("progressWrap");
@@ -1169,7 +1369,6 @@
 
         const xhr = new XMLHttpRequest();
         xhr.open("POST", "/api/files");
-
         xhr.upload.onprogress = (ev) => {
           if (ev.lengthComputable) {
             const pct = Math.round((ev.loaded / ev.total) * 100);
@@ -1177,7 +1376,6 @@
             label.textContent = `Uploading: ${formatBytes(ev.loaded)} / ${formatBytes(ev.total)} (${pct}%)`;
           }
         };
-
         xhr.onload = async () => {
           btn.disabled = false;
           wrap.classList.remove("active");
@@ -1186,19 +1384,13 @@
             pendingFiles = [];
             renderPendingFiles();
             document.getElementById("upNote").value = "";
-            showToast("✅ Files uploaded to server!");
+            showToast("✅ Files uploaded to Archive!");
             await refreshData();
           } else {
-            showToast("❌ Upload failed. Ensure you are logged in as Admin.");
+            showToast("❌ Upload failed. Please sign in first.");
           }
         };
-
-        xhr.onerror = () => {
-          btn.disabled = false;
-          wrap.classList.remove("active");
-          showToast("❌ Network error during upload.");
-        };
-
+        xhr.onerror = () => { btn.disabled = false; wrap.classList.remove("active"); showToast("❌ Network error."); };
         xhr.send(fd);
       });
 
@@ -1217,29 +1409,6 @@
         document.getElementById("previewModal").classList.remove("open");
         document.getElementById("modalBody").innerHTML = "";
       });
-
-      document.getElementById("closeEditBtn").addEventListener("click", () => {
-  document.getElementById("editModal").classList.remove("open");
-});
-document.getElementById("editForm").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const id = document.getElementById("editFileId").value;
-  const res = await fetch(`/api/files/${id}`, {
-    method: "PATCH",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      semester: document.getElementById("editSemester").value,
-      category: document.getElementById("editCategory").value,
-      module: document.getElementById("editModule").value.trim(),
-      description: document.getElementById("editDesc").value.trim()
-    })
-  });
-  if (res.ok) {
-    document.getElementById("editModal").classList.remove("open");
-    showToast("✅ File organized!");
-    await refreshData();
-  }
-});
     }
 
     init();

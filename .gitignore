@@ -1,0 +1,7 @@
+.venv/
+venv/
+__pycache__/
+storage/
+*.bat
+*.ps1
+.env

@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dar es Salaam Institute of Technology (DIT) | BENG25COE Learning Archives</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-2: #eef3f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #dbe4f0;
+      --dit-navy: #071e42;
+      --dit-blue: #0f4c9c;
+      --dit-accent: #eab308;
+      --dit-accent-hover: #ca8a04;
+      --wa-green: #25d366;
+      --wa-dark: #128c7e;
+      --danger: #dc2626;
+      --shadow: 0 10px 30px rgba(7, 30, 66, 0.08);
+      --radius: 14px;
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --surface: #111a2e;
+      --surface-2: #19243d;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #253352;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 30, 66, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: #fff;
+    }
+
+    .nav-mini-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: #fff;
+      padding: 3px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .nav-brand-text strong { display: block; font-size: 0.95rem; }
+    .nav-brand-text span { display: block; font-size: 0.75rem; color: #cbd5e1; }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.56rem 0.95rem;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      font-family: inherit;
+    }
+
+    .btn-primary { background: var(--dit-accent); color: #071e42; }
+    .btn-primary:hover { background: var(--dit-accent-hover); transform: translateY(-1px); }
+    .btn-blue { background: var(--dit-blue); color: #fff; }
+    .btn-blue:hover { background: #0d3f82; }
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+    .btn-outline-light:hover { background: rgba(255, 255, 255, 0.2); }
+    .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { background: var(--surface-2); }
+
+    /* WhatsApp Share Button */
+    .btn-whatsapp {
+      background: rgba(37, 211, 102, 0.14);
+      color: #15803d;
+      border-color: rgba(37, 211, 102, 0.38);
+    }
+    body.dark .btn-whatsapp {
+      color: #4ade80;
+    }
+    .btn-whatsapp:hover {
+      background: #25d366;
+      color: #ffffff;
+      border-color: #25d366;
+    }
+    .btn-whatsapp svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .btn-danger {
+      background: rgba(220, 38, 38, 0.12);
+      color: var(--danger);
+      border-color: rgba(220, 38, 38, 0.25);
+    }
+    .btn-danger:hover { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 0.38rem 0.7rem; font-size: 0.79rem; border-radius: 8px; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(234, 179, 8, 0.18), transparent 40%),
+        radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.18), transparent 45%),
+        linear-gradient(135deg, #051633 0%, #0a295c 55%, #0e3d85 100%);
+      color: #fff;
+      padding: 3.25rem 1.25rem 4rem;
+      border-bottom: 4px solid var(--dit-accent);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 36px 36px;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 2.25rem;
+      align-items: center;
+    }
+
+    .logo-card { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
+    .logo-frame {
+      width: 164px;
+      height: 164px;
+      border-radius: 24px;
+      background: #fff;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+      border: 3px solid rgba(234, 179, 8, 0.85);
+      overflow: hidden;
+    }
+    .logo-frame img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .logo-controls { display: none; gap: 0.45rem; }
+    body.is-admin .logo-controls { display: flex; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(234, 179, 8, 0.16);
+      border: 1px solid rgba(234, 179, 8, 0.45);
+      color: #fde047;
+      padding: 0.32rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 3.6vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 0.45rem;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+      font-weight: 700;
+      color: #fde047;
+      margin-bottom: 1rem;
+      min-height: 1.5em;
+      display: flex;
+      align-items: center;
+    }
+
+    .typing-cursor {
+      display: inline-block;
+      width: 3px;
+      height: 1.1em;
+      background-color: #fde047;
+      margin-left: 5px;
+      border-radius: 2px;
+      animation: blinkCaret 0.75s step-end infinite;
+    }
+
+    @keyframes blinkCaret { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+    .hero-desc { max-width: 680px; color: #dbeafe; font-size: 0.98rem; margin-bottom: 1.5rem; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-bottom: 2rem; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem; }
+    .stat-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 0.85rem 1rem;
+    }
+    .stat-card .stat-label { font-size: 0.76rem; color: #bfdbfe; text-transform: uppercase; }
+    .stat-card .stat-value { font-size: 1.35rem; font-weight: 800; color: #fff; margin-top: 0.15rem; }
+
+    /* Workspace */
+    .container { max-width: 1280px; margin: -1.75rem auto 3rem; padding: 0 1.25rem; position: relative; z-index: 5; }
+    .workspace { display: grid; grid-template-columns: 280px 1fr; gap: 1.35rem; align-items: start; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.15rem; }
+    .sidebar { position: sticky; top: 76px; display: flex; flex-direction: column; gap: 1.15rem; }
+    .sidebar-title { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-muted); font-weight: 700; margin-bottom: 0.65rem; }
+
+    .semester-list { display: flex; flex-direction: column; gap: 0.35rem; }
+    .sem-btn {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      background: transparent; border: 1px solid transparent; color: var(--text);
+      padding: 0.55rem 0.75rem; border-radius: 10px; cursor: pointer;
+      font-size: 0.88rem; font-weight: 600; font-family: inherit; text-align: left;
+    }
+    .sem-btn:hover { background: var(--surface-2); }
+    .sem-btn.active { background: var(--dit-blue); color: #fff; }
+    .sem-count { font-size: 0.74rem; padding: 0.12rem 0.5rem; border-radius: 999px; background: rgba(148, 163, 184, 0.2); }
+    .sem-btn.active .sem-count { background: rgba(255, 255, 255, 0.22); color: #fff; }
+
+    .storage-box { background: var(--surface-2); border-radius: 12px; padding: 0.9rem; border: 1px solid var(--border); }
+    .storage-bar { width: 100%; height: 8px; background: rgba(148, 163, 184, 0.25); border-radius: 999px; overflow: hidden; margin: 0.5rem 0; }
+    .storage-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--dit-blue), var(--dit-accent)); border-radius: 999px; transition: width 0.2s ease; }
+    .storage-meta { font-size: 0.76rem; color: var(--text-muted); }
+
+    .main-col { display: flex; flex-direction: column; gap: 1.25rem; }
+    .admin-only { display: none; }
+    body.is-admin .admin-only { display: block; }
+
+    .upload-card { border: 2px dashed var(--border); }
+    .upload-card.dragover { border-color: var(--dit-blue); background: rgba(15, 76, 156, 0.06); }
+    .upload-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; }
+    .form-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.75rem; margin-bottom: 0.9rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.3rem; }
+    .form-group label { font-size: 0.76rem; font-weight: 600; color: var(--text-muted); }
+    .form-control {
+      width: 100%; padding: 0.55rem 0.75rem; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      font-size: 0.87rem; font-family: inherit;
+    }
+
+    .dropzone {
+      border: 2px dashed rgba(15, 76, 156, 0.35); border-radius: 12px;
+      padding: 1.35rem; text-align: center; background: var(--surface-2); cursor: pointer;
+    }
+    .dropzone:hover { border-color: var(--dit-blue); background: rgba(15, 76, 156, 0.07); }
+    .pending-files { margin-top: 0.85rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .pending-chip {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 0.3rem 0.65rem; border-radius: 999px; font-size: 0.78rem;
+    }
+    .upload-footer { margin-top: 0.9rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .progress-wrap { flex: 1; min-width: 220px; display: none; }
+    .progress-wrap.active { display: block; }
+
+    /* Toolbar */
+    .toolbar { display: flex; flex-direction: column; gap: 0.9rem; }
+    .toolbar-top { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+    .search-box { flex: 1; min-width: 220px; position: relative; }
+    .search-box input { padding-left: 2.2rem; }
+    .search-icon { position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 0.9rem; }
+    .cat-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .cat-pill {
+      padding: 0.4rem 0.85rem; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.8rem; font-weight: 600; cursor: pointer; font-family: inherit;
+    }
+    .cat-pill.active { background: var(--dit-navy); color: #fff; border-color: var(--dit-navy); }
+    body.dark .cat-pill.active { background: var(--dit-accent); color: #071e42; border-color: var(--dit-accent); }
+
+    /* Files Grid */
+    .files-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(285px, 1fr)); gap: 1rem; }
+    .file-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.8rem;
+      box-shadow: var(--shadow); transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .file-card:hover { transform: translateY(-2px); border-color: var(--dit-blue); }
+    .file-top { display: flex; align-items: flex-start; gap: 0.75rem; }
+    .file-icon {
+      width: 44px; height: 44px; border-radius: 12px; background: var(--surface-2);
+      display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0;
+    }
+    .file-title { font-size: 0.94rem; font-weight: 700; word-break: break-word; line-height: 1.3; }
+    .file-module { font-size: 0.78rem; color: var(--dit-blue); font-weight: 700; margin-top: 0.2rem; }
+    body.dark .file-module { color: #60a5fa; }
+    .file-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.65rem; }
+    .tag { font-size: 0.72rem; padding: 0.18rem 0.52rem; border-radius: 6px; background: var(--surface-2); color: var(--text-muted); font-weight: 600; }
+    .tag.exam { background: rgba(234, 179, 8, 0.18); color: #a16207; }
+    body.dark .tag.exam { color: #fde047; }
+    .tag.private { background: rgba(220, 38, 38, 0.14); color: var(--danger); }
+    .file-desc { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.55rem; }
+    .file-meta {
+      display: flex; align-items: center; justify-content: space-between; font-size: 0.75rem;
+      color: var(--text-muted); padding-top: 0.55rem; border-top: 1px solid var(--border);
+    }
+    .file-actions { display: flex; gap: 0.38rem; flex-wrap: wrap; margin-top: 0.65rem; }
+    .empty-state { text-align: center; padding: 3rem 1.5rem; color: var(--text-muted); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(5, 15, 35, 0.75); backdrop-filter: blur(4px);
+      z-index: 100; display: none; align-items: center; justify-content: center; padding: 1rem;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 920px; max-height: 90vh; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+      display: flex; flex-direction: column; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+    }
+    .modal.modal-sm { max-width: 420px; }
+    .modal-header { padding: 0.9rem 1.2rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .modal-body { padding: 1.15rem; overflow: auto; flex: 1; background: var(--bg); display: flex; align-items: center; justify-content: center; min-height: 220px; }
+    .preview-frame { width: 100%; height: 70vh; border: none; border-radius: 8px; background: #fff; }
+    .preview-image { max-width: 100%; max-height: 70vh; border-radius: 8px; object-fit: contain; }
+    .preview-text { width: 100%; max-height: 70vh; overflow: auto; background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: 10px; font-family: monospace; font-size: 0.85rem; white-space: pre-wrap; }
+
+    .toast {
+      position: fixed; bottom: 1.25rem; right: 1.25rem; z-index: 150;
+      background: var(--dit-navy); color: #fff; padding: 0.78rem 1.15rem;
+      border-radius: 12px; border-left: 4px solid var(--dit-accent);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3); font-size: 0.86rem; font-weight: 600;
+      transform: translateY(120px); opacity: 0; transition: all 0.25s ease;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    footer { text-align: center; padding: 1.5rem 1rem 2.5rem; color: var(--text-muted); font-size: 0.82rem; }
+
+    @media (max-width: 960px) {
+      .hero-inner { grid-template-columns: 1fr; text-align: center; }
+      .hero-subtitle { justify-content: center; }
+      .hero-desc { margin-left: auto; margin-right: auto; }
+      .hero-cta { justify-content: center; }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .workspace { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 540px) { .form-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand">
+        <img id="navLogo" class="nav-mini-logo" alt="DIT Logo" />
+        <div class="nav-brand-text">
+          <strong>DIT • BENG25COE</strong>
+          <span>Cloud Learning Archives</span>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <button id="adminAuthBtn" class="btn btn-primary btn-sm" type="button">🔐 Admin Login</button>
+        <button id="themeToggle" class="btn btn-outline-light btn-sm" type="button">🌙 Dark Mode</button>
+      </div>
+    </div>
+  </nav>
+
+  <header id="top" class="hero">
+    <div class="hero-inner">
+      <div class="logo-card">
+        <div class="logo-frame" title="DIT Institution Logo">
+          <img id="heroLogo" alt="Dar es Salaam Institute of Technology Logo" />
+        </div>
+        <div class="logo-controls">
+          <label for="logoInput" class="btn btn-outline-light btn-sm" style="cursor:pointer;">📷 Change Logo</label>
+          <button id="resetLogoBtn" class="btn btn-outline-light btn-sm" type="button" title="Restore Default DIT Logo">↺</button>
+          <input id="logoInput" type="file" accept="image/*" hidden />
+        </div>
+      </div>
+
+      <div>
+        <div class="hero-badge">🎓 Bachelor of Engineering in Computer Engineering</div>
+        <h1>Dar es Salaam Institute of Technology (DIT)</h1>
+        <div class="hero-subtitle" aria-label="BENG25COE Learning Archives">
+          <span id="typingSubtitleText"></span><span class="typing-cursor" aria-hidden="true"></span>
+        </div>
+        <p class="hero-desc">
+          Cloud-hosted digital archive for <strong>Lecture Notes, Past Exam Papers, Labs, Assignments</strong>,
+          and large documents across every semester — accessible from your phone, laptop, or shared directly to WhatsApp with one click.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#archiveExplorer" class="btn btn-primary">📚 Browse Archives</a>
+          <a href="#uploadSection" id="heroUploadBtn" class="btn btn-outline-light" style="display:none;">⬆️ Upload Files</a>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Total Files</div>
+            <div class="stat-value" id="statTotalFiles">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Archive Size</div>
+            <div class="stat-value" id="statTotalSize">0 MB</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Notes & Slides</div>
+            <div class="stat-value" id="statNotes">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Past Exam Papers</div>
+            <div class="stat-value" id="statExams">0</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="workspace">
+      <aside class="sidebar">
+        <div class="panel">
+          <div class="sidebar-title">📂 Select Semester</div>
+          <div class="semester-list" id="semesterList"></div>
+        </div>
+
+        <div class="panel">
+          <div class="sidebar-title">💾 Server Storage</div>
+          <div class="storage-box">
+            <div style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:700;">
+              <span>Disk Usage</span>
+              <span id="storagePercent">0%</span>
+            </div>
+            <div class="storage-bar">
+              <div class="storage-fill" id="storageFill"></div>
+            </div>
+            <div class="storage-meta" id="storageText">Loading server storage...</div>
+          </div>
+        </div>
+      </aside>
+
+      <section class="main-col">
+        <!-- Admin Upload Panel -->
+        <div id="uploadSection" class="panel upload-card admin-only">
+          <div class="upload-header">
+            <h2>📤 Upload Files to Server (Large MBs Supported)</h2>
+            <span style="font-size:0.78rem; color:var(--text-muted);">Accessible from phone & shareable directly to WhatsApp</span>
+          </div>
+
+          <form id="uploadForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="upSemester">Semester *</label>
+                <select id="upSemester" class="form-control" required></select>
+              </div>
+              <div class="form-group">
+                <label for="upCategory">Category *</label>
+                <select id="upCategory" class="form-control" required>
+                  <option value="notes">📘 Lecture Notes & Slides</option>
+                  <option value="exams">📝 Past Exams & Tests</option>
+                  <option value="labs">💻 Labs, Code & Projects</option>
+                  <option value="assignments">📄 Assignments & Reports</option>
+                  <option value="books">📚 Books & References</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="upModule">Module Code / Name</label>
+                <input id="upModule" list="moduleSuggestions" class="form-control" placeholder="e.g. COU 07101" required />
+                <datalist id="moduleSuggestions"></datalist>
+              </div>
+              <div class="form-group">
+                <label for="upVisibility">Visibility</label>
+                <select id="upVisibility" class="form-control">
+                  <option value="public">🌍 Public (Everyone)</option>
+                  <option value="private">🔒 Private (WhatsApp Link Only)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="upNote">Short Note (Optional)</label>
+                <input id="upNote" class="form-control" placeholder="e.g. UE 2025 / Week 4" />
+              </div>
+            </div>
+
+            <div class="dropzone" id="dropzone">
+              <div style="font-size:2rem;">📁</div>
+              <p>Click to select files or Drag & Drop</p>
+              <small>Supports large PDFs, Slides, Videos, ZIPs, and Source Code</small>
+              <input id="fileInput" type="file" multiple hidden />
+            </div>
+
+            <div class="pending-files" id="pendingFiles"></div>
+
+            <div class="upload-footer">
+              <div class="progress-wrap" id="progressWrap">
+                <div style="font-size:0.78rem; font-weight:600;" id="progressLabel">Uploading...</div>
+                <div class="storage-bar">
+                  <div class="storage-fill" id="progressFill"></div>
+                </div>
+              </div>
+              <div style="display:flex; gap:0.5rem; margin-left:auto;">
+                <button type="button" id="clearPendingBtn" class="btn btn-outline btn-sm" style="display:none;">Clear</button>
+                <button type="submit" class="btn btn-blue" id="saveFilesBtn">☁️ Upload to Server</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Search & Filter -->
+        <div id="archiveExplorer" class="panel toolbar">
+          <div class="toolbar-top">
+            <div class="search-box">
+              <span class="search-icon">🔍</span>
+              <input id="searchInput" class="form-control" placeholder="Search by file name, module code, or description..." />
+            </div>
+            <select id="sortSelect" class="form-control" style="width:auto; min-width:165px;">
+              <option value="newest">Newest First</option>
+              <option value="largest">Largest Size (MB)</option>
+              <option value="name">Name (A - Z)</option>
+              <option value="module">Module / Subject</option>
+            </select>
+          </div>
+
+          <div class="cat-pills" id="categoryPills">
+            <button class="cat-pill active" data-cat="all">All</button>
+            <button class="cat-pill" data-cat="notes">📘 Notes & Slides</button>
+            <button class="cat-pill" data-cat="exams">📝 Past Exams</button>
+            <button class="cat-pill" data-cat="labs">💻 Labs & Code</button>
+            <button class="cat-pill" data-cat="assignments">📄 Assignments</button>
+            <button class="cat-pill" data-cat="books">📚 Books</button>
+          </div>
+        </div>
+
+        <div id="filesContainer"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <strong>Dar es Salaam Institute of Technology (DIT)</strong> — BENG25COE Learning Archives<br />
+    Bibititi & Morogoro Rd Junction, Dar es Salaam • Accessible Anywhere.
+  </footer>
+
+  <!-- Preview Modal -->
+  <div class="modal-backdrop" id="previewModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <strong id="modalTitle" style="font-size:0.95rem;">File Preview</strong>
+          <div id="modalSub" style="font-size:0.78rem; color:var(--text-muted);"></div>
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button id="modalWaBtn" class="btn btn-whatsapp btn-sm" type="button">
+            <svg viewBox="0 0 32 32"><path d="M16 .5C7.4.5.5 7.4.5 16c0 2.8.7 5.5 2.1 7.9L.4 31.6l7.9-2.1c2.3 1.3 5 2 7.7 2 8.6 0 15.5-6.9 15.5-15.5S24.6.5 16 .5zm0 28.4c-2.4 0-4.8-.6-6.9-1.8l-.5-.3-4.7 1.2 1.3-4.6-.3-.5c-1.3-2.1-2-4.5-2-7 0-7.2 5.9-13.1 13.1-13.1 7.2 0 13.1 5.9 13.1 13.1 0 7.2-5.9 13.1-13.1 13.1zm7.2-9.8c-.4-.2-2.3-1.1-2.7-1.3-.4-.1-.6-.2-.9.2-.3.4-1 1.3-1.2 1.5-.2.2-.4.3-.8.1-.4-.2-1.7-.6-3.2-2-1.2-1.1-2-2.4-2.2-2.8-.2-.4 0-.6.2-.8.2-.2.4-.5.6-.7.2-.2.3-.4.4-.6.1-.2.1-.5 0-.7-.1-.2-.9-2.1-1.2-2.9-.3-.8-.6-.7-.9-.7h-.8c-.3 0-.7.1-1.1.5-.4.4-1.4 1.4-1.4 3.4s1.5 3.9 1.7 4.2c.2.3 2.9 4.5 7.1 6.3 1 .4 1.8.7 2.4.9 1 .3 1.9.3 2.6.2.8-.1 2.3-.9 2.6-1.8.3-.9.3-1.7.2-1.8-.1-.2-.3-.3-.7-.5z"/></svg>
+            WhatsApp
+          </button>
+          <a id="modalDownloadBtn" class="btn btn-blue btn-sm">⬇️ Download</a>
+          <button id="closeModalBtn" class="btn btn-outline btn-sm" type="button">✕ Close</button>
+        </div>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div class="modal-backdrop" id="loginModal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <strong>🔐 Admin Login</strong>
+        <button id="closeLoginBtn" class="btn btn-outline btn-sm" type="button">✕</button>
+      </div>
+      <div class="modal-body" style="display:block; background:var(--surface);">
+        <form id="loginForm" style="display:flex; flex-direction:column; gap:0.9rem;">
+          <p style="font-size:0.84rem; color:var(--text-muted);">
+            Sign in as Archive Owner to upload files, manage Private/Public visibility, or delete documents.
+          </p>
+          <div class="form-group">
+            <label for="adminPassword">Admin Password</label>
+            <input id="adminPassword" type="password" class="form-control" placeholder="Enter admin password..." required />
+          </div>
+          <button type="submit" class="btn btn-blue">Sign In</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit File Modal -->
+<div class="modal-backdrop" id="editModal">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <strong>✏️ Organize / Edit File</strong>
+      <button id="closeEditBtn" class="btn btn-outline btn-sm" type="button">✕</button>
+    </div>
+    <div class="modal-body" style="display:block; background:var(--surface);">
+      <form id="editForm" style="display:flex; flex-direction:column; gap:0.8rem;">
+        <input type="hidden" id="editFileId" />
+        <div class="form-group">
+          <label>Semester</label>
+          <select id="editSemester" class="form-control"></select>
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select id="editCategory" class="form-control">
+            <option value="notes">📘 Lecture Notes & Slides</option>
+            <option value="exams">📝 Past Exams & Tests</option>
+            <option value="labs">💻 Labs, Code & Projects</option>
+            <option value="assignments">📄 Assignments & Reports</option>
+            <option value="books">📚 Books & References</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Module Code / Name</label>
+          <input id="editModule" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label>Short Note</label>
+          <input id="editDesc" class="form-control" />
+        </div>
+        <button type="submit" class="btn btn-blue">Save Changes</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const WA_ICON_SVG = `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 .5C7.4.5.5 7.4.5 16c0 2.8.7 5.5 2.1 7.9L.4 31.6l7.9-2.1c2.3 1.3 5 2 7.7 2 8.6 0 15.5-6.9 15.5-15.5S24.6.5 16 .5zm0 28.4c-2.4 0-4.8-.6-6.9-1.8l-.5-.3-4.7 1.2 1.3-4.6-.3-.5c-1.3-2.1-2-4.5-2-7 0-7.2 5.9-13.1 13.1-13.1 7.2 0 13.1 5.9 13.1 13.1 0 7.2-5.9 13.1-13.1 13.1zm7.2-9.8c-.4-.2-2.3-1.1-2.7-1.3-.4-.1-.6-.2-.9.2-.3.4-1 1.3-1.2 1.5-.2.2-.4.3-.8.1-.4-.2-1.7-.6-3.2-2-1.2-1.1-2-2.4-2.2-2.8-.2-.4 0-.6.2-.8.2-.2.4-.5.6-.7.2-.2.3-.4.4-.6.1-.2.1-.5 0-.7-.1-.2-.9-2.1-1.2-2.9-.3-.8-.6-.7-.9-.7h-.8c-.3 0-.7.1-1.1.5-.4.4-1.4 1.4-1.4 3.4s1.5 3.9 1.7 4.2c.2.3 2.9 4.5 7.1 6.3 1 .4 1.8.7 2.4.9 1 .3 1.9.3 2.6.2.8-.1 2.3-.9 2.6-1.8.3-.9.3-1.7.2-1.8-.1-.2-.3-.3-.7-.5z"/></svg>`;
+
+    const SEMESTERS = [
+      { id: "all", label: "All Semesters" },
+      { id: "INBOX", label: "📥 WhatsApp Inbox" },
+      { id: "Y1S1", label: "Year 1 • Semester 1" },
+      { id: "Y1S2", label: "Year 1 • Semester 2" },
+      { id: "Y2S1", label: "Year 2 • Semester 1" },
+      { id: "Y2S2", label: "Year 2 • Semester 2" },
+      { id: "Y3S1", label: "Year 3 • Semester 1" },
+      { id: "Y3S2", label: "Year 3 • Semester 2" },
+      { id: "Y4S1", label: "Year 4 • Semester 1" },
+      { id: "Y4S2", label: "Year 4 • Semester 2" }
+    ];
+
+    const CATEGORY_META = {
+      notes: { short: "Notes" },
+      exams: { short: "Past Exam" },
+      labs: { short: "Lab/Code" },
+      assignments: { short: "Assignment" },
+      books: { short: "Book" }
+    };
+
+    const FALLBACK_DIT_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#071e42"/><stop offset="100%" stop-color="#0f4c9c"/></linearGradient></defs>
+        <circle cx="100" cy="100" r="94" fill="url(#g)" stroke="#eab308" stroke-width="8"/>
+        <path d="M100 38 L142 58 V102 C142 132 122 152 100 162 C78 152 58 132 58 102 V58 Z" fill="#ffffff" stroke="#eab308" stroke-width="4"/>
+        <text x="100" y="98" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="30" fill="#071e42">DIT</text>
+        <text x="100" y="122" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="11" fill="#0f4c9c">COE • DAR</text>
+      </svg>
+    `);
+
+    const OFFICIAL_LOGO_URLS = [
+      "https://www.dit.ac.tz/storage/images/logo.png",
+      "https://upload.wikimedia.org/wikipedia/commons/3/32/DIT_LOGO.jpg"
+    ];
+
+    let allFiles = [];
+    let pendingFiles = [];
+    let isAdmin = false;
+    let activeSemester = "all";
+    let activeCategory = "all";
+
+    function startTypingSubtitle() {
+      const target = document.getElementById("typingSubtitleText");
+      const fullText = "BENG25COE Learning Archives";
+      let i = 0;
+      target.textContent = "";
+      function tick() {
+        if (i < fullText.length) {
+          target.textContent += fullText.charAt(i++);
+          setTimeout(tick, 65);
+        }
+      }
+      setTimeout(tick, 220);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes) return "0 MB";
+      const sizes = ["B", "KB", "MB", "GB", "TB"];
+      const i = Math.floor(Math.log(bytes) / Math.log(1024));
+      return (bytes / Math.pow(1024, i)).toFixed(i >= 2 ? 2 : 1) + " " + sizes[i];
+    }
+
+    function getFileIcon(name, mime) {
+      const ext = (name.split(".").pop() || "").toLowerCase();
+      if (ext === "pdf" || mime === "application/pdf") return "📕";
+      if (["doc", "docx"].includes(ext)) return "📘";
+      if (["ppt", "pptx"].includes(ext)) return "📙";
+      if (["xls", "xlsx", "csv"].includes(ext)) return "📗";
+      if (["zip", "rar", "7z", "tar", "gz"].includes(ext)) return "🗜️";
+      if (["png", "jpg", "jpeg", "gif", "webp", "svg"].includes(ext)) return "🖼️";
+      if (["mp4", "mkv", "webm", "mov"].includes(ext)) return "🎬";
+      if (["mp3", "wav", "m4a"].includes(ext)) return "🎧";
+      if (["c", "cpp", "h", "py", "java", "js", "ts", "html", "css", "sql", "json", "md", "txt"].includes(ext)) return "💻";
+      return "📄";
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 3200);
+    }
+
+    // Build Direct WhatsApp URL (No manual copying needed!)
+    function getWhatsAppShareUrl(file) {
+      const shareUrl = `${window.location.origin}/s/${file.share_token}`;
+      const semObj = SEMESTERS.find(s => s.id === file.semester);
+      const semLabel = semObj ? semObj.label : file.semester;
+
+      const message =
+        `📚 *DIT - BENG25COE Learning Archives*\n` +
+        `📄 File: *${file.name}*\n` +
+        `📘 Module: ${file.module || "General"} (${semLabel})\n` +
+        `📦 Size: ${formatBytes(file.size)}\n` +
+        `⬇️ Download here: ${shareUrl}`;
+
+        
+      return `https://wa.me/?text=${encodeURIComponent(message)}`;
+    }
+
+    async function loadLogo() {
+      const heroLogo = document.getElementById("heroLogo");
+      const navLogo = document.getElementById("navLogo");
+
+      try {
+        const res = await fetch("/api/logo?t=" + Date.now());
+        if (res.ok) {
+          const blob = await res.blob();
+          const url = URL.createObjectURL(blob);
+          heroLogo.src = url;
+          navLogo.src = url;
+          return;
+        }
+      } catch {}
+
+      let idx = 0;
+      const tryNext = () => {
+        if (idx < OFFICIAL_LOGO_URLS.length) {
+          const url = OFFICIAL_LOGO_URLS[idx++];
+          heroLogo.onerror = tryNext;
+          heroLogo.src = url;
+          navLogo.onerror = () => { navLogo.src = FALLBACK_DIT_SVG; };
+          navLogo.src = url;
+        } else {
+          heroLogo.onerror = null;
+          heroLogo.src = FALLBACK_DIT_SVG;
+          navLogo.src = FALLBACK_DIT_SVG;
+        }
+      };
+      tryNext();
+    }
+
+    function applyAdminUI() {
+      document.body.classList.toggle("is-admin", isAdmin);
+      const authBtn = document.getElementById("adminAuthBtn");
+      const heroUp = document.getElementById("heroUploadBtn");
+      if (isAdmin) {
+        authBtn.textContent = "🔓 Logout (Admin)";
+        heroUp.style.display = "inline-flex";
+      } else {
+        authBtn.textContent = "🔐 Admin Login";
+        heroUp.style.display = "none";
+      }
+    }
+
+    async function refreshData() {
+      const [meRes, filesRes, storageRes] = await Promise.all([
+        fetch("/api/me"),
+        fetch("/api/files"),
+        fetch("/api/storage")
+      ]);
+      const meData = await meRes.json();
+      isAdmin = !!meData.is_admin;
+      applyAdminUI();
+
+      allFiles = await filesRes.json();
+      const st = await storageRes.json();
+
+      const pct = st.disk_total > 0 ? ((st.disk_used / st.disk_total) * 100).toFixed(1) : 0;
+      document.getElementById("storagePercent").textContent = `${pct}%`;
+      document.getElementById("storageFill").style.width = `${pct}%`;
+      document.getElementById("storageText").textContent =
+        `Archive: ${formatBytes(st.archive_bytes)} • Free on server: ${formatBytes(st.disk_free)}`;
+
+      renderSemesters();
+      updateStats();
+      renderFiles();
+    }
+
+    function renderSemesters() {
+      const list = document.getElementById("semesterList");
+      list.innerHTML = SEMESTERS.map(sem => {
+        const count = sem.id === "all" ? allFiles.length : allFiles.filter(f => f.semester === sem.id).length;
+        return `
+          <button type="button" class="sem-btn ${activeSemester === sem.id ? "active" : ""}" data-sem="${sem.id}">
+            <span>${sem.label}</span>
+            <span class="sem-count">${count}</span>
+          </button>
+        `;
+      }).join("");
+      list.querySelectorAll(".sem-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeSemester = btn.dataset.sem;
+          renderSemesters();
+          renderFiles();
+        });
+      });
+    }
+
+    function updateStats() {
+      const totalBytes = allFiles.reduce((a, f) => a + (f.size || 0), 0);
+      document.getElementById("statTotalFiles").textContent = allFiles.length;
+      document.getElementById("statTotalSize").textContent = formatBytes(totalBytes);
+      document.getElementById("statNotes").textContent = allFiles.filter(f => f.category === "notes").length;
+      document.getElementById("statExams").textContent = allFiles.filter(f => f.category === "exams").length;
+
+      const modules = [...new Set(allFiles.map(f => f.module).filter(Boolean))];
+      document.getElementById("moduleSuggestions").innerHTML = modules.map(m => `<option value="${escapeHtml(m)}">`).join("");
+    }
+
+    function renderFiles() {
+      const container = document.getElementById("filesContainer");
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const sortBy = document.getElementById("sortSelect").value;
+
+      let filtered = allFiles.filter(f => {
+        const semMatch = activeSemester === "all" || f.semester === activeSemester;
+        const catMatch = activeCategory === "all" || f.category === activeCategory;
+        const qMatch = !query ||
+          (f.name || "").toLowerCase().includes(query) ||
+          (f.module || "").toLowerCase().includes(query) ||
+          (f.description || "").toLowerCase().includes(query);
+        return semMatch && catMatch && qMatch;
+      });
+
+      filtered.sort((a, b) => {
+        if (sortBy === "newest") return b.createdAt - a.createdAt;
+        if (sortBy === "largest") return (b.size || 0) - (a.size || 0);
+        if (sortBy === "name") return (a.name || "").localeCompare(b.name || "");
+        if (sortBy === "module") return (a.module || "").localeCompare(b.module || "");
+        return 0;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="panel empty-state">
+            <div style="font-size:3rem;">🗂️</div>
+            <h3>No files found in this section yet</h3>
+            <p style="margin-top:0.35rem;">${isAdmin ? "Upload notes or past exams using the form above." : "Check another semester or category."}</p>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = `<div class="files-grid">${filtered.map(file => {
+        const cat = CATEGORY_META[file.category] || { short: file.category };
+        const semObj = SEMESTERS.find(s => s.id === file.semester);
+        const dateStr = new Date(file.createdAt).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+        const waHref = getWhatsAppShareUrl(file);
+
+        return `
+          <article class="file-card">
+            <div>
+              <div class="file-top">
+                <div class="file-icon">${getFileIcon(file.name, file.type)}</div>
+                <div style="min-width:0;">
+                  <div class="file-title">${escapeHtml(file.name)}</div>
+                  <div class="file-module">${escapeHtml(file.module || "General")}</div>
+                </div>
+              </div>
+              <div class="file-tags">
+                <span class="tag">${escapeHtml(semObj ? semObj.label : file.semester)}</span>
+                <span class="tag ${file.category === "exams" ? "exam" : ""}">${escapeHtml(cat.short)}</span>
+                ${file.visibility === "private" ? `<span class="tag private">🔒 Private</span>` : ""}
+              </div>
+              ${file.description ? `<p class="file-desc">${escapeHtml(file.description)}</p>` : ""}
+            </div>
+
+            <div>
+              <div class="file-meta">
+                <span><strong>${formatBytes(file.size)}</strong> • ${file.downloads || 0} dl</span>
+                <span>${dateStr}</span>
+              </div>
+              <div class="file-actions">
+                <button class="btn btn-outline btn-sm" onclick="previewFile('${file.id}')">👁️ Preview</button>
+                <a class="btn btn-blue btn-sm" href="/api/files/${file.id}/download">⬇️ Download</a>
+                <a class="btn btn-whatsapp btn-sm" href="${waHref}" target="_blank" rel="noopener noreferrer" title="Share directly to WhatsApp">
+                  ${WA_ICON_SVG} WhatsApp
+                </a>
+                ${isAdmin ? `
+                  <button class="btn btn-outline btn-sm" onclick="toggleVisibility('${file.id}', '${file.visibility}')" title="Toggle Public/Private">
+                    ${file.visibility === "public" ? "🌍" : "🔒"}
+                  </button>
+                  <button class="btn btn-danger btn-sm" onclick="deleteFile('${file.id}')" style="margin-left:auto;">🗑️</button>
+                  <button class="btn btn-outline btn-sm" onclick="openEditModal('${file.id}')" title="Move / Edit Details">✏️</button>
+                ` : ""}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("")}</div>`;
+    }
+
+    window.toggleVisibility = async function(id, current) {
+      const next = current === "public" ? "private" : "public";
+      const res = await fetch(`/api/files/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ visibility: next })
+      });
+      if (res.ok) {
+        showToast(`Visibility changed to ${next.toUpperCase()}.`);
+        await refreshData();
+      }
+    };
+
+    window.deleteFile = async function(id) {
+      const file = allFiles.find(f => f.id === id);
+      if (!file || !confirm(`Delete "${file.name}" from server?`)) return;
+      const res = await fetch(`/api/files/${id}`, { method: "DELETE" });
+      if (res.ok) {
+        showToast("File deleted.");
+        await refreshData();
+      }
+    };
+
+    window.previewFile = async function(id) {
+      const file = allFiles.find(f => f.id === id);
+      if (!file) return;
+      const modal = document.getElementById("previewModal");
+      document.getElementById("modalTitle").textContent = file.name;
+      document.getElementById("modalSub").textContent = `${file.module} • ${formatBytes(file.size)}`;
+      document.getElementById("modalDownloadBtn").href = `/api/files/${id}/download`;
+      document.getElementById("modalWaBtn").onclick = () => {
+        window.open(getWhatsAppShareUrl(file), "_blank", "noopener,noreferrer");
+      };
+
+      window.openEditModal = function(id) {
+  const file = allFiles.find(f => f.id === id);
+  if (!file) return;
+  document.getElementById("editFileId").value = file.id;
+  document.getElementById("editSemester").innerHTML = SEMESTERS.filter(s => s.id !== "all")
+    .map(s => `<option value="${s.id}">${s.label}</option>`).join("");
+  document.getElementById("editSemester").value = file.semester;
+  document.getElementById("editCategory").value = file.category;
+  document.getElementById("editModule").value = file.module || "";
+  document.getElementById("editDesc").value = file.description || "";
+  document.getElementById("editModal").classList.add("open");
+};
+
+      const body = document.getElementById("modalBody");
+      const viewUrl = `/api/files/${id}/view`;
+      const ext = (file.name.split(".").pop() || "").toLowerCase();
+      const mime = file.type || "";
+
+      if (mime.startsWith("image/") || ["png", "jpg", "jpeg", "gif", "webp", "svg"].includes(ext)) {
+        body.innerHTML = `<img src="${viewUrl}" class="preview-image" />`;
+      } else if (mime === "application/pdf" || ext === "pdf") {
+        body.innerHTML = `<iframe src="${viewUrl}" class="preview-frame"></iframe>`;
+      } else if (mime.startsWith("video/") || ["mp4", "webm"].includes(ext)) {
+        body.innerHTML = `<video src="${viewUrl}" controls style="max-width:100%; max-height:70vh; border-radius:10px;"></video>`;
+      } else if (mime.startsWith("audio/") || ["mp3", "wav", "m4a"].includes(ext)) {
+        body.innerHTML = `<audio src="${viewUrl}" controls style="width:100%;"></audio>`;
+      } else if (mime.startsWith("text/") || ["txt", "md", "c", "cpp", "h", "py", "java", "js", "html", "css", "json", "sql", "csv"].includes(ext)) {
+        if (file.size > 2 * 1024 * 1024) {
+          body.innerHTML = `<p>File too large for text preview (${formatBytes(file.size)}). Click Download above.</p>`;
+        } else {
+          const text = await (await fetch(viewUrl)).text();
+          body.innerHTML = `<pre class="preview-text">${escapeHtml(text)}</pre>`;
+        }
+      } else {
+        body.innerHTML = `<div style="text-align:center;"><p style="font-weight:700;">Preview not available for .${escapeHtml(ext)}</p><p style="color:var(--text-muted); font-size:0.85rem;">Click Download above to open on your device.</p></div>`;
+      }
+      modal.classList.add("open");
+    };
+
+    function renderPendingFiles() {
+      const box = document.getElementById("pendingFiles");
+      const clearBtn = document.getElementById("clearPendingBtn");
+      clearBtn.style.display = pendingFiles.length ? "inline-flex" : "none";
+      box.innerHTML = pendingFiles.map((f, i) => `
+        <span class="pending-chip">
+          ${getFileIcon(f.name, f.type)} ${escapeHtml(f.name)} (${formatBytes(f.size)})
+          <button type="button" onclick="pendingFiles.splice(${i},1);renderPendingFiles();" style="border:none;background:none;cursor:pointer;color:var(--danger);font-weight:700;">✕</button>
+        </span>
+      `).join("");
+    }
+
+    async function init() {
+      startTypingSubtitle();
+      document.getElementById("upSemester").innerHTML = SEMESTERS.filter(s => s.id !== "all")
+        .map(s => `<option value="${s.id}">${s.label}</option>`).join("");
+
+      if (localStorage.getItem("dit_theme") === "dark") {
+        document.body.classList.add("dark");
+        document.getElementById("themeToggle").textContent = "☀️ Light Mode";
+      }
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        const dark = document.body.classList.toggle("dark");
+        localStorage.setItem("dit_theme", dark ? "dark" : "light");
+        document.getElementById("themeToggle").textContent = dark ? "☀️ Light Mode" : "🌙 Dark Mode";
+      });
+
+      await loadLogo();
+      await refreshData();
+
+      document.getElementById("adminAuthBtn").addEventListener("click", async () => {
+        if (isAdmin) {
+          await fetch("/api/logout", { method: "POST" });
+          showToast("Logged out of Admin mode.");
+          await refreshData();
+        } else {
+          document.getElementById("loginModal").classList.add("open");
+          document.getElementById("adminPassword").focus();
+        }
+      });
+
+      document.getElementById("closeLoginBtn").addEventListener("click", () => {
+        document.getElementById("loginModal").classList.remove("open");
+      });
+
+      document.getElementById("loginForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const password = document.getElementById("adminPassword").value;
+        const res = await fetch("/api/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ password })
+        });
+        if (res.ok) {
+          document.getElementById("adminPassword").value = "";
+          document.getElementById("loginModal").classList.remove("open");
+          showToast("🔓 Admin mode unlocked!");
+          await refreshData();
+        } else {
+          showToast("❌ Incorrect Admin password.");
+        }
+      });
+
+      document.getElementById("logoInput").addEventListener("change", async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const fd = new FormData();
+        fd.append("logo", file);
+        const res = await fetch("/api/logo", { method: "POST", body: fd });
+        if (res.ok) {
+          await loadLogo();
+          showToast("DIT logo updated!");
+        }
+        e.target.value = "";
+      });
+
+      document.getElementById("resetLogoBtn").addEventListener("click", async () => {
+        const res = await fetch("/api/logo", { method: "DELETE" });
+        if (res.ok) {
+          await loadLogo();
+          showToast("Default DIT logo restored.");
+        }
+      });
+
+      const dropzone = document.getElementById("dropzone");
+      const fileInput = document.getElementById("fileInput");
+      const uploadCard = document.getElementById("uploadSection");
+
+      dropzone.addEventListener("click", () => fileInput.click());
+      fileInput.addEventListener("change", (e) => {
+        pendingFiles.push(...Array.from(e.target.files));
+        renderPendingFiles();
+        e.target.value = "";
+      });
+
+      ["dragenter", "dragover"].forEach(ev => uploadCard.addEventListener(ev, e => { e.preventDefault(); uploadCard.classList.add("dragover"); }));
+      ["dragleave", "drop"].forEach(ev => uploadCard.addEventListener(ev, e => { e.preventDefault(); uploadCard.classList.remove("dragover"); }));
+      uploadCard.addEventListener("drop", (e) => {
+        pendingFiles.push(...Array.from(e.dataTransfer.files || []));
+        renderPendingFiles();
+      });
+
+      document.getElementById("clearPendingBtn").addEventListener("click", () => {
+        pendingFiles = [];
+        renderPendingFiles();
+      });
+
+      document.getElementById("uploadForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!pendingFiles.length) return showToast("Please select at least one file!");
+
+        const fd = new FormData();
+        pendingFiles.forEach(f => fd.append("files", f));
+        fd.append("semester", document.getElementById("upSemester").value);
+        fd.append("category", document.getElementById("upCategory").value);
+        fd.append("module", document.getElementById("upModule").value.trim());
+        fd.append("visibility", document.getElementById("upVisibility").value);
+        fd.append("description", document.getElementById("upNote").value.trim());
+
+        const btn = document.getElementById("saveFilesBtn");
+        const wrap = document.getElementById("progressWrap");
+        const fill = document.getElementById("progressFill");
+        const label = document.getElementById("progressLabel");
+
+        btn.disabled = true;
+        wrap.classList.add("active");
+
+        const xhr = new XMLHttpRequest();
+        xhr.open("POST", "/api/files");
+
+        xhr.upload.onprogress = (ev) => {
+          if (ev.lengthComputable) {
+            const pct = Math.round((ev.loaded / ev.total) * 100);
+            fill.style.width = pct + "%";
+            label.textContent = `Uploading: ${formatBytes(ev.loaded)} / ${formatBytes(ev.total)} (${pct}%)`;
+          }
+        };
+
+        xhr.onload = async () => {
+          btn.disabled = false;
+          wrap.classList.remove("active");
+          fill.style.width = "0%";
+          if (xhr.status >= 200 && xhr.status < 300) {
+            pendingFiles = [];
+            renderPendingFiles();
+            document.getElementById("upNote").value = "";
+            showToast("✅ Files uploaded to server!");
+            await refreshData();
+          } else {
+            showToast("❌ Upload failed. Ensure you are logged in as Admin.");
+          }
+        };
+
+        xhr.onerror = () => {
+          btn.disabled = false;
+          wrap.classList.remove("active");
+          showToast("❌ Network error during upload.");
+        };
+
+        xhr.send(fd);
+      });
+
+      document.getElementById("categoryPills").querySelectorAll(".cat-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".cat-pill").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeCategory = btn.dataset.cat;
+          renderFiles();
+        });
+      });
+
+      document.getElementById("searchInput").addEventListener("input", renderFiles);
+      document.getElementById("sortSelect").addEventListener("change", renderFiles);
+      document.getElementById("closeModalBtn").addEventListener("click", () => {
+        document.getElementById("previewModal").classList.remove("open");
+        document.getElementById("modalBody").innerHTML = "";
+      });
+
+      document.getElementById("closeEditBtn").addEventListener("click", () => {
+  document.getElementById("editModal").classList.remove("open");
+});
+document.getElementById("editForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const id = document.getElementById("editFileId").value;
+  const res = await fetch(`/api/files/${id}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      semester: document.getElementById("editSemester").value,
+      category: document.getElementById("editCategory").value,
+      module: document.getElementById("editModule").value.trim(),
+      description: document.getElementById("editDesc").value.trim()
+    })
+  });
+  if (res.ok) {
+    document.getElementById("editModal").classList.remove("open");
+    showToast("✅ File organized!");
+    await refreshData();
+  }
+});
+    }
+
+    init();
+  </script>
+</body>
+</html>
